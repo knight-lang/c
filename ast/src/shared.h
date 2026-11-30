@@ -87,9 +87,8 @@
 # define KN_FALLTHROUGH
 #endif /* KN_FALLTHROUGH */
 
-
-#define KN_DEFAULT_UNREACHABLE KN_CLANG_IGNORE("-Wcovered-switch-default", default: KN_UNREACHABLE)
-
+#define KN_DEFAULT_UNREACHABLE \
+	KN_CLANG_IGNORE("-Wcovered-switch-default", default: KN_UNREACHABLE)
 
 #if KN_HAS_ATTRIBUTE(cold)
 # define KN_COLD KN_ATTRIBUTE(cold)
@@ -123,7 +122,7 @@
 extern jmp_buf kn_play_start;
 # define kn_die(...) longjmp(kn_play_start, 1)
 #else
-# define kn_die(...) (              \
+# define kn_die(...) (           \
    (void) KN_UNLIKELY(1),        \
    fprintf(stderr, __VA_ARGS__), \
    fputc('\n', stderr),          \

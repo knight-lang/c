@@ -36,7 +36,6 @@ struct _ignored;
 # error env capacity must be at least 1
 #endif /* KN_ENV_CAPACITY == 0 */
 
-
 static char *read_file(const char *filename) {
 	FILE *file = fopen(filename, "r");
 
@@ -83,7 +82,6 @@ int main(int argc, char **argv) {
 
 	if (argc != 3 || (!strcmp(argv[1], "-e") && !strcmp(argv[1], "-f")))
 		goto usage;
-
 
 	switch (argv[1][1]) {
 	case 'e':

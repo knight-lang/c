@@ -343,7 +343,6 @@ void kn_value_dump(kn_value value, FILE *out);
  **/
 kn_value kn_value_run(kn_value value);
 
-
 static inline size_t kn_container_length(kn_value value) {
 	assert(kn_value_is_list(value) || kn_value_is_string(value));
 

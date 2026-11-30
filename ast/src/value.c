@@ -145,7 +145,6 @@ struct kn_string *kn_value_to_string(kn_value value) {
 	KN_UNREACHABLE
 }
 
-
 struct kn_list *kn_value_to_list(kn_value value) {
 	static struct kn_list true_list = {
 #ifdef KN_USE_REFCOUNT
@@ -240,7 +239,6 @@ kn_integer kn_value_compare(kn_value lhs, kn_value rhs) {
 	}
 }
 
-
 void kn_value_dump(kn_value value, FILE *out) {
 	switch (kn_tag(value)) {
 	case KN_TAG_CONSTANT:
@@ -280,7 +278,6 @@ void kn_value_dump(kn_value value, FILE *out) {
 	case KN_TAG_AST:
 		kn_ast_dump(kn_value_as_ast(value), out);
 		return;
-
 
 #ifdef KN_CUSTOM
 	case KN_TAG_CUSTOM: {
@@ -336,7 +333,6 @@ kn_value kn_value_run(kn_value value) {
 	KN_DEFAULT_UNREACHABLE
 	}
 }
-
 
 void
 #if KN_HAS_ATTRIBUTE(noinline)

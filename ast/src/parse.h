@@ -62,7 +62,6 @@ struct kn_variable *kn_parse_variable(struct kn_stream *stream);
  **/
 kn_value kn_parse_ast(struct kn_stream *stream, const struct kn_function *function);
 
-
 static inline bool kn_stream_is_eof(const struct kn_stream *stream) {
 	return stream->length <= stream->position;
 }

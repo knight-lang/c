@@ -154,7 +154,6 @@ struct kn_list *kn_list_repeat(struct kn_list *list, size_t amount) {
 	if (KN_UNLIKELY(amount == 1))
 		return list;
 
-
 	struct kn_list *repetition = alloc_list(kn_length(list) * amount, KN_LIST_FL_REPEAT);
 	repetition->repeat.list = list;
 	repetition->repeat.amount = amount;

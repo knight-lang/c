@@ -19,14 +19,14 @@
 #endif /* KN_USE_REFCOUNT */
 
 struct kn_header_base { KN_HEADER };
-#define kn_flags(ptr) KN_CLANG_IGNORE("-Wcast-qual", \
-	(((unsigned char *)(ptr))[offsetof(struct kn_header_base, flags)]))
+#define kn_flags(ptr) \
+	KN_CLANG_IGNORE("-Wcast-qual", \
+		(((unsigned char *)(ptr))[offsetof(struct kn_header_base, flags)]))
 
 #ifdef KN_USE_GC
 # include "gc.h"
 # define KN_GC_FL_MARKED (1 << ((8 * sizeof(unsigned int)) - 1))
 #endif
-
 
 #ifndef KN_HEADER
 // # message oops

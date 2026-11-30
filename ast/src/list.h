@@ -110,7 +110,6 @@ struct kn_list {
 		 **/
 		kn_value *alloc;
 
-
 		/**
 		 * Elements are first from `lhs` then to `rhs`. Corresponds to `KN_LIST_FL_CONS`.
 		 **/
