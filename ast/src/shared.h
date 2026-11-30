@@ -79,17 +79,12 @@
 #define KN_LIKELY(x)   KN_EXPECT(!!(x), 1)
 #define KN_UNLIKELY(x) KN_EXPECT(!!(x), 0)
 
-#if defined(__has_c_attribute) && (!defined(__GNUC__) || defined(__clang__))
-# if __has_c_attribute(fallthrough)
-#  define KN_FALLTHROUGH [[fallthrough]]
-# endif
-#endif
-#ifndef KN_FALLTHROUGH
-# ifdef __GNUC__
-#  define KN_FALLTHROUGH __attribute__ ((fallthrough));
-# else
-#  define KN_FALLTHROUGH
-# endif
+#if defined(__STDC_VERSION__) && __STDC_VERSION__ >= 202311L
+# define KN_FALLTHROUGH [[fallthrough]];
+#elif defined(__GNUC__) || defined(__clang__)
+# define KN_FALLTHROUGH __attribute__ ((fallthrough));
+#else
+# define KN_FALLTHROUGH
 #endif /* KN_FALLTHROUGH */
 
 

@@ -21,6 +21,9 @@ else ifeq ($(MAKECMDGOALS),debug)
 override CFLAGS+=-g -fsanitize=address,undefined
 else
 override CFLAGS+=-O2 -flto -DNDEBUG
+	ifeq ($(MAKECMDGOALS),optimized)
+	override CFLAGS+=-O3 -DKN_RECKLESS
+	endif
 endif
 
 ifdef COMPUTED_GOTOS
@@ -41,7 +44,7 @@ fuzzer: $(exe) $(CORPUSDIR)
 clean:
 	-@rm -r $(OBJDIR) $(BINDIR) $(CORPUSDIR)
 
-optimized:
+optimized: $(objects) | $(BINDIR)
 	$(CC) $(CFLAGS) -o $(exe) $(source_files)
 
 $(exe): $(objects) | $(BINDIR)
