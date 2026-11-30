@@ -158,7 +158,6 @@ struct kn_string *kn_string_new_owned(char *str, size_t length);
  **/
 struct kn_string *kn_string_new_borrowed(const char *str, size_t length);
 
-
 #ifdef KN_STRING_CACHE
 /**
  * Caches a string, such that `kn_string_new_xxx` can possibly use the string
