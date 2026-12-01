@@ -5,7 +5,7 @@ struct _ignored;
 #include "shared.h" /* kn_die, kn_heap_malloc, kn_heap_realloc */
 #include "env.h"
 
-#include <stdlib.h> /* free, NULL, size_t */
+#include <stdlib.h> /* free, NULL, size_t, getenv */
 #include <stdio.h>  /* FILE, fopen, feof, fread, fclose, perror, EOF */
 #include <string.h> /* strcmp, strerror */
 
@@ -78,7 +78,11 @@ static char *read_file(const char *filename) {
 }
 
 int main(int argc, char **argv) {
+	extern unsigned max_funcnest;
 	char *str;
+
+	if ((str = getenv("KN_FUNCNEST")))
+		max_funcnest = atoi(str);
 
 	if (argc != 3 || (!strcmp(argv[1], "-e") && !strcmp(argv[1], "-f")))
 		goto usage;

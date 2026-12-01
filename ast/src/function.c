@@ -189,7 +189,13 @@ DECLARE_FUNCTION(block, 1, "BLOCK") {
 	return args[0];
 }
 
+unsigned max_funcnest = (unsigned) -1; // defaults to max value
+
 DECLARE_FUNCTION(call, 1, "CALL") {
+	static unsigned funcnest;
+	if (funcnest++ == max_funcnest)
+		kn_error("max funcnest (%d) reached", max_funcnest);
+
 	kn_value ran = kn_value_run(args[0]);
 
 	if (!kn_value_is_ast(ran))
@@ -197,16 +203,23 @@ DECLARE_FUNCTION(call, 1, "CALL") {
 
 	struct kn_ast *ast = kn_value_as_ast(ran);
 
+	kn_value ret;
 #ifndef KN_USE_REFCOUNT
-	return kn_ast_run(ast);
+	ret = kn_ast_run(ast);
+	--funcnest;
+	return ret;
 #else
 	// Optimize for the case where we are running a non-unique ast.
-	if (KN_LIKELY(--ast->refcount != 0))
-		return kn_ast_run(ast);
+	if (KN_LIKELY(--ast->refcount != 0)) {
+		ret = kn_ast_run(ast);
+		--funcnest;
+		return ret;
+	}
 
 	++ast->refcount; // We subtracted one, so now we have to add.
 	kn_value ret = kn_ast_run(ast);
 	kn_ast_free(ast);
+	--funcnest;
 	return ret;
 #endif /* !KN_USE_REFCOUNT */
 }
