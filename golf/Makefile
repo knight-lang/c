@@ -8,6 +8,9 @@ endif
 
 .PHONY: clean
 
+golf3: golf3.o
+	$(CC) $(CFLAGS) golf3.o -o golf3
+
 golf: golf.o
 	$(CC) $(CFLAGS) golf.o -o golf
 
