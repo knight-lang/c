@@ -34,7 +34,7 @@
 #include <time.h>     /* time */
 #include <math.h>     /* powl */
 #ifndef KN_RECKLESS
-#include <sys/errno.h>
+#include <errno.h>
 #endif /* !KN_RECKLESS */
 
 void kn_function_startup(void) {
