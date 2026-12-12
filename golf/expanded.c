@@ -24,7 +24,7 @@
 
 char *stream;
 
-ll parse() {
+ll parse(void) {
 	int i;
 	ll value, *func;
 	char c, *tmp,spn[2]={0,0};

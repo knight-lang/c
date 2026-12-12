@@ -5,8 +5,52 @@
 #include<math.h>
 #include<string.h>
 #include<time.h>
-#define ll long long
+#include<assert.h>
 
+#define LL long long
+#define C char
+
+enum { TNUM=1,TSTR=2,TVAR=4,TFNC=8,TLST=16,TRU=2,FLS=4,NUL=8 };
+
+void dump(LL v){
+	if(v==NUL)printf("null");
+	if(v==FLS)printf("false");
+	if(v==TRU)printf("true");
+	if(v&TNUM)printf("%lld", v>>1);
+	if(v&TSTR){printf("\"");
+		for(C*c=(C*)(v&~TSTR);*c;++c)
+	}
+}
+C *stream;
+LL parse(void) {
+	LL value = 0;
+	assert(*stream);
+
+	// no need to check for closing nul, since no file-ending comments are parsed
+	// strip whitespace
+	while(strspn(stream, "\t\n\r ():#"))
+		if(*stream++=='#')while(*stream++!='\n');
+
+	// check for digits
+	if (isdigit(*stream)) {
+		while(isdigit(*stream)) value *= 10, value += *stream++ - '0';
+		return value | TNUM;
+	}
+
+	return 1;
+}
+
+int main(int argc, char **argv){
+	(void) argc;
+	(void) argv;
+	stream = "   #hello\n:q";
+	// stream = " ; = foo 123 # hello\n\t: DUMP + foo 3";
+	parse();
+	// if(!argc)fprintf(stderr,"usage: %s (-e 'program' | -f file)\n",*argv),exit(1);
+	// if(argv[1][1]-'f')stream=argv[2]; // ie if it's `-e`
+	// else getdelim(&stream,&size,'\0',fopen(argv[2],"r"));
+}
+#if 0
 #define TNUM 1
 #define TSTR 2
 #define TVAR 4
@@ -32,7 +76,7 @@ ll parse(void) {
 	i = value = 0;
 
 	// strip whitespace
-	while(strspn(stream, "\t\n\f\r {}[]():#")) {
+	while(strspn(stream, "\t\n\r ():#")) {
 		if (*stream++ == '#') while(*stream++ != '\n');
 	}
 
@@ -57,22 +101,20 @@ ll parse(void) {
 	// functions
 	spn[0] = c;
 	if (isupper(c)) while(isupper(*stream) || *stream == '_')++stream;
-	// if (strspn(spn, "TFN")) return c == 'T' ? TRU : c == 'F' ? FLS : NUL;
 
 	value = TFNC | (ll)(func = calloc(40,1));
 	func[0] = c;
 
 	// nullary functions
-	if (strspn(spn, "TFNRP"))
-	if (c == 'R' || c == 'P') return value;
+	if (strspn(spn, "TFNPR@")) return value;
 
 	// unary functions
 	func[1] = parse();
-	if (strspn(spn, "EBC`Q!LDOA~")) return value;
+	if (strspn(spn, "!~,[]BCQDOLA")) return value;
 
 	// binary functions
 	func[2] = parse();
-	if (!strspn(spn, "GIS")) return value;
+	if (!strspn(spn, "+-*/%^<>?&|;=W")) return value;
 
 	// ternary and quaternary funcvtions
 	func[3] = parse();
@@ -228,3 +270,4 @@ int main(int argc, char**argv){
 	else getdelim(&stream,&size,'\0',fopen(argv[2],"r"));
 	run(parse());
 }
+#endif
