@@ -238,11 +238,11 @@ kn_value kn_parse_value(struct kn_stream *stream) {
 		['T']  = &&literal_true,
 		['U']  = &&invalid,
 
-# ifdef KN_EXT_VALUE
-		['V']  = &&function_value,
+# ifdef KN_EXT_VARIABLE
+		['V']  = &&function_variable,
 # else
 		['V']  = &&invalid,
-# endif /* KN_EXT_VALUE */
+# endif /* KN_EXT_VARIABLE */
 
 		['W']  = &&function_while,
 		['Y']  = &&invalid,
@@ -395,9 +395,9 @@ WORD_FUNC(while, 'W');
 WORD_FUNC(eval, 'E');
 #endif /* KN_EXT_EVAL */
 
-#ifdef KN_EXT_VALUE
-WORD_FUNC(value, 'V');
-#endif /* KN_EXT_VALUE */
+#ifdef KN_EXT_VARIABLE
+WORD_FUNC(variable, 'V');
+#endif /* KN_EXT_VARIABLE */
 
 parse_kw_function:
 	strip_keyword(stream);

@@ -7,34 +7,45 @@
 #include<time.h>
 #include<assert.h>
 
-#define LL long long
 #define C char
+#define PF printf
+#define V long long
+#define W while
 
-enum { TNUM=1,TSTR=2,TVAR=4,TFNC=8,TLST=16,TRU=2,FLS=4,NUL=8 };
+enum { TNUM=1,TSTR=2,TVAR=3,TLST=4,TFNC=5,TMSK=7,TRU=2,FLS=3,NUL=4 };
 
-void dump(LL v){
-	if(v==NUL)printf("null");
-	if(v==FLS)printf("false");
-	if(v==TRU)printf("true");
-	if(v&TNUM)printf("%lld", v>>1);
-	if(v&TSTR){printf("\"");
-		for(C*c=(C*)(v&~TSTR);*c;++c)
+void dump(V v){
+	if(v==NUL)PF("null");
+	if(v==FLS)PF("false");
+	if(v==TRU)PF("true");
+	if((v&TMSK)==TNUM)PF("%lld", v>>1);
+	if((v&TMSK)==TSTR){PF("\"");
+		for(C*c=(C*)(v-TSTR);*c;++c)
+			if(*c<14||*c=='\\'||*c=='"')PF("\\%c",
+				*c=='\t'?'t':*c=='\n'?'n':*c=='\r'?'r':*c);
+			else PF("%c",*c);
+		PF("\"");
+	}
+	if((v&TLST)==TMSK){PF("[");
+		for(V*l=(V*)(v-TLST);*l;++l)dump(*l);
+		PF("]");
 	}
 }
+
 C *stream;
-LL parse(void) {
-	LL value = 0;
+V parse(void) {
+	V value = 0;
 	assert(*stream);
 
 	// no need to check for closing nul, since no file-ending comments are parsed
 	// strip whitespace
-	while(strspn(stream, "\t\n\r ():#"))
-		if(*stream++=='#')while(*stream++!='\n');
+	W(strspn(stream, "\t\n\r ():#"))
+		if(*stream++=='#')W(*stream++!='\n');
 
 	// check for digits
 	if (isdigit(*stream)) {
-		while(isdigit(*stream)) value *= 10, value += *stream++ - '0';
-		return value | TNUM;
+		W(isdigit(*stream)) value *= 10, value += *stream++ - '0';
+		return value<<3 | TNUM;
 	}
 
 	return 1;
@@ -43,9 +54,10 @@ LL parse(void) {
 int main(int argc, char **argv){
 	(void) argc;
 	(void) argv;
-	stream = "   #hello\n:q";
+	stream = "   #hello\n:1234\n";
 	// stream = " ; = foo 123 # hello\n\t: DUMP + foo 3";
-	parse();
+	printf("%lld",parse()&~TMSK);
+
 	// if(!argc)fprintf(stderr,"usage: %s (-e 'program' | -f file)\n",*argv),exit(1);
 	// if(argv[1][1]-'f')stream=argv[2]; // ie if it's `-e`
 	// else getdelim(&stream,&size,'\0',fopen(argv[2],"r"));

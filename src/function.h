@@ -5,7 +5,7 @@
 
 // Allow for `-DKN_EXT` to be a shorthand for all extensions
 #ifdef KN_EXT
-# define KN_EXT_VALUE
+# define KN_EXT_VARIABLE
 # define KN_EXT_SYSTEM
 # define KN_EXT_EVAL
 # define KN_EXT_EQL_INTERPOLATE
@@ -100,19 +100,19 @@ extern const struct kn_function kn_fn_eval;
 extern const struct kn_function kn_fn_system;
 #endif /* KN_EXT_SYSTEM */
 
-#ifdef KN_EXT_VALUE
+#ifdef KN_EXT_VARIABLE
 /**
  * An extension function that converts its argument to a string, and then uses
  * the string's value as an identifier to look it up.
  *
- * `VALUE(+ "a" 23)` is simply equivalent to `EVAL(+ "a" 23)`, except the
+ * `VARIABLE(+ "a" 23)` is simply equivalent to `EVAL(+ "a" 23)`, except the
  * parsing step of `EVAL` is skipped.
  *
- * Any lookups of non-variable-names (eg `VALUE(0)`) will simply terminate the
+ * Any lookups of non-variable-names (eg `VARIABLE(0)`) will simply terminate the
  * program like any unknown variable lookup would.
  **/
-extern const struct kn_function kn_fn_value;
-#endif /* KN_EXT_VALUE */
+extern const struct kn_function kn_fn_variable;
+#endif /* KN_EXT_VARIABLE */
 
 /**
  *

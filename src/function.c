@@ -373,15 +373,15 @@ DECLARE_FUNCTION(ascii, 1, "ASCII") {
 	return kn_value_new(kn_string_new_borrowed(buf, 1));
 }
 
-#ifdef KN_EXT_VALUE
-DECLARE_FUNCTION(value, 1, "VALUE") {
+#ifdef KN_EXT_VARIABLE
+DECLARE_FUNCTION(value, 1, "VARIABLE") {
 	struct kn_string *string = kn_value_to_string(args[0]);
 	struct kn_variable *variable = kn_env_fetch(kn_string_deref(string), kn_length(string));
 
 	kn_string_free(string);
 	return kn_variable_run(variable);
 }
-#endif /* KN_EXT_VALUE */
+#endif /* KN_EXT_VARIABLE */
 
 DECLARE_FUNCTION(negate, 1, "~") {
 	return kn_value_new((kn_integer) -kn_value_to_integer(args[0]));
