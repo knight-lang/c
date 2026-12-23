@@ -2,11 +2,10 @@ CC?=gcc
 CFLAGS+=-Wall -Wextra -Wpedantic -std=c11
 SRCDIR?=src
 OBJDIR?=obj
-BINDIR?=bin
 CORPUSDIR?=corpus
 
-exe=$(BINDIR)/knight
-dyn=$(BINDIR)/libknight.so
+exe=knight
+dyn=libknight.so
 source_files=$(wildcard $(SRCDIR)/*.c)
 objects=$(patsubst $(SRCDIR)/%.c,$(OBJDIR)/%.o,$(source_files))
 
@@ -42,19 +41,16 @@ fuzzer: $(exe) $(CORPUSDIR)
 	@echo "0" > $(CORPUSDIR)/initial.txt
 
 clean:
-	-@rm -fr $(OBJDIR) $(BINDIR) $(CORPUSDIR)
+	-@rm -fr $(OBJDIR) $(exe) $(dyn) $(CORPUSDIR)
 
-optimized: $(objects) | $(BINDIR)
+optimized: $(objects)
 	$(CC) $(CFLAGS) -o $(exe) $(source_files)
 
-$(exe): $(objects) | $(BINDIR)
+$(exe): $(objects)
 	$(CC) $(CFLAGS) -o $@ $+ -lm
 
-$(dyn): $(objects) | $(BINDIR)
+$(dyn): $(objects)
 	$(CC) $(CFLAGS) -shared -o $@ $+
-
-$(BINDIR):
-	@mkdir -p $(BINDIR)
 
 $(CORPUSDIR):
 	@mkdir -p $(CORPUSDIR)
