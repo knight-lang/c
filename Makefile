@@ -42,7 +42,7 @@ fuzzer: $(exe) $(CORPUSDIR)
 	@echo "0" > $(CORPUSDIR)/initial.txt
 
 clean:
-	-@rm -r $(OBJDIR) $(BINDIR) $(CORPUSDIR)
+	-@rm -fr $(OBJDIR) $(BINDIR) $(CORPUSDIR)
 
 optimized: $(objects) | $(BINDIR)
 	$(CC) $(CFLAGS) -o $(exe) $(source_files)
