@@ -1,4 +1,4 @@
-# Knight (3.1.1) in C
+# Knight (3.2.0) in C
 This is the AST-walker implementation of [Knight](https://github.com/knight-lang/knight-lang) in C. It's (as of Jan 2025), the most performant version of Knight I've developed.
 
 ## Usage
